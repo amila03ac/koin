@@ -28,6 +28,14 @@ This changelog is the *past* (what shipped); [ROADMAP.md](ROADMAP.md) is the *fu
   targets are now set explicitly. For contributors, Node 24.15 or newer is expected (22.22.2
   or newer on the 22 line also works), because jsdom 30 requires it.
 
+### Security
+- **Development tools updated to clear seven of twelve advisories,** including two rated
+  high: Vite's dev server could run script from another site while `npm run dev` was running,
+  and undici (used by the test DOM) had several denial-of-service and TLS flaws. Updated: Vite
+  8.3.8, Vitest 5.1, jsdom 30.1, fake-indexeddb 6.2.8, vite-plugin-pwa 2.0 and three build-time
+  packages. None of this code reaches the site you open; Koin has no runtime dependencies.
+  The five left are all build-time and are written up in `CLAUDE.md`.
+
 ## [0.8.0] - 2026-10-11
 
 A release of small improvements to daily use: notes on transactions, a period bar that stays in

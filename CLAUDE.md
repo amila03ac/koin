@@ -348,6 +348,13 @@ from **dependency install scripts**, so:
   built app under `npm run preview`.
 - **Keep runtime dependencies at zero.** Everything in `package.json` is a devDependency; a
   compromised dev tool can't reach users of the built site (but *can* reach this machine).
+- **Advisories accepted for now (as of 2026-12-05).** `npm audit` still lists five, all in
+  build-time code: `cross-spawn` (critical, but every advisory is Windows-only command
+  injection; adopt 7.1.1 once it is a week old, after 2026-12-06) and `glob` / `minimatch`
+  through `workbox-build` 7.4.1, which `vite-plugin-pwa` uses to write the service worker. The
+  glob fixes need majors outside workbox-build's own ranges, so they wait for a workbox
+  release; they only matter for glob patterns an attacker controls, and ours come from
+  `vite.config.ts`. Don't force them with npm `overrides` without testing the service worker.
 - **Limits worth knowing:** `ignore-scripts` does **not** stop malicious code that executes when
   a package is *imported* during `npm run build`/`test`. That's why CI uses least-privilege
   `permissions: contents: read` and why new deps deserve real scrutiny.
